@@ -1,0 +1,100 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "GeoEMA"
+version = "1.0.0"
+description = "Companion Python package and bundled Streamlit workbench for GeoAI Cookbook for Environmental Monitoring, Natural Hazards, Public Health, and Urban Resilience."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [
+    { name = "ShinyDataTech", email = "shinydatatech@gmail.com" },
+]
+keywords = [
+    "geoai",
+    "geospatial",
+    "environmental-monitoring",
+    "natural-hazards",
+    "public-health",
+    "urban-resilience",
+    "opengeos",
+    "remote-sensing",
+    "streamlit",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: GIS",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Atmospheric Science",
+]
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scipy>=1.10",
+    "geopandas>=0.14",
+    "shapely>=2.0",
+    "rasterio>=1.3",
+    "pyproj>=3.5",
+    "scikit-learn>=1.3",
+    "networkx>=3.1",
+    "matplotlib>=3.7",
+    "plotly>=5.15",
+    "folium>=0.14",
+    "pyyaml>=6.0",
+    "pillow>=10.0",
+    "streamlit>=1.32",
+    "streamlit-folium>=0.18",
+    "pydeck>=0.8",
+]
+
+[project.urls]
+Homepage = "https://github.com/ShinyDataTech/GeoEMA"
+Repository = "https://github.com/ShinyDataTech/GeoEMA"
+Issues = "https://github.com/ShinyDataTech/GeoEMA/issues"
+Changelog = "https://github.com/ShinyDataTech/GeoEMA/releases"
+
+[project.optional-dependencies]
+opengeos = [
+    "leafmap>=0.30",
+    "pystac-client>=0.7",
+    "geoai-py",
+    "segment-geospatial",
+    "whitebox",
+    "hypercoast",
+    "libpysal",
+    "esda",
+]
+gee = [
+    "geemap",
+    "earthengine-api",
+]
+docs = [
+    "python-docx>=1.0",
+    "pypandoc>=1.11",
+    "lxml>=4.9",
+]
+dev = [
+    "pytest>=8.0",
+    "build>=1.0",
+    "wheel>=0.41",
+]
+
+[project.scripts]
+geoema = "geoema.cli:main"
+geoema-app = "geoema.cli:launch_app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["geoema*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
